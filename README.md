@@ -1,7 +1,7 @@
 # Ansh Advertisement - Customized Badges & Gifting Studio
 
 > **Premium Button Badges & Customized Printing Studio**  
-> Based in Sector 22-B, Chandigarh • Pan-India Delivery
+> Based in Dhanas, Sector 14 West, Chandigarh • Pan-India Delivery
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://html5.org)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -21,7 +21,7 @@ Ansh Advertisement is an e-commerce website for custom promotional merchandise a
 1. **Custom Button Badges (Pin & Magnetic Back)**
    - 58mm Round & Square Badges
    - High-gloss laminated print, rust-free safety pins, steel back
-   - Wholesale factory prices from ₹13/pc
+   - Wholesale factory prices from ₹10/pc (50@₹18, 100@₹16, 200@₹14, 500@₹12, 1000@₹10)
 
 2. **Custom Acrylic Fridge Magnets**
    - High-gloss laser-cut acrylic with strong neodymium backing
@@ -45,7 +45,7 @@ Ansh Advertisement is an e-commerce website for custom promotional merchandise a
 
 - **Live 3D Customizer:** Upload any photo (JPG, PNG, WEBP, SVG) to preview live on badges, magnets, keychains, mugs, and ID cards with real-time Zoom, Pan, Rotation, and Fit controls.
 - **Instant WhatsApp Checkout:** Formats exact product specifications, quantities, and user custom texts into pre-filled WhatsApp messages.
-- **Theme:** Obsidian Carbon (`#07090e`) with ambient studio lighting, frosted-glass cards, and metallic gold accents.
+- **Theme:** Clean, bright, premium minimal light theme with crisp charcoal typography, subtle slate borders, and refined amber accents.
 - **1,420+ Customer Reviews & Ratings:** Google 4.9-star rating summary and real customer feedback testimonials.
 
 ---
@@ -68,5 +68,6 @@ http://localhost:8080
 
 ## 📍 Store Location & Contact
 
-- **Address:** SCO 1072-1073, Cabin No. 2, Sector-22-B, Chandigarh, 160022
+- **Address:** House No. 567, Milk Colony, Dhanas, Sector 14 West, Chandigarh
 - **Phone / WhatsApp:** +91 7087076884
+

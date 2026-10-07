@@ -18,8 +18,8 @@ const BUSINESS = {
   whatsappNumber: "917087076884",
   instagram: "@ansh_advertisment_",
   instagramUrl: "https://www.instagram.com/ansh_advertisment_/",
-  location: "SCO 1072-1073, Cabin No. 2, Sector-22-B, Chandigarh",
-  mapsUrl: "https://maps.google.com/?q=SCO+1072-1073+Cabin+No+2+Sector+22-B+Chandigarh",
+  location: "House No. 567, Milk Colony, Dhanas, Sector 14 West, Chandigarh",
+  mapsUrl: "https://maps.google.com/?q=House+No+567+Milk+Colony+Dhanas+Sector+14+West+Chandigarh",
   tagline: "Bringing Your Designs to Life."
 };
 
@@ -32,7 +32,7 @@ const PRODUCTS = [
     subCategory: "badges",
     badge: "Bestseller",
     rating: "4.9 ★★★★★ (580+ orders)",
-    price: "₹13 - ₹30 / badge",
+    price: "₹10 - ₹18 / badge",
     priceNote: "Tiered Bulk Discounts",
     image: "assets/images/badges-showcase.jpg",
     specs: ["58 mm / 2 inch standard size", "Round & Square shape options", "Rust-free safety pins & shirt magnets", "Glossy finish with vibrant full-colour print"],
@@ -97,15 +97,15 @@ const PRODUCTS = [
   }
 ];
 
-// Badge Pricing Tiers (Exact specification)
+// Badge Pricing Tiers (Exact specification: 50@18, 100@16, 200@14, 500@12, 1000@10)
 const BADGE_TIERS = [
-  { min: 1, max: 10, pricePerUnit: 30, label: "1–10 Badges", text: "₹30 / badge", savings: "Sample" },
-  { min: 11, max: 25, pricePerUnit: 25, label: "11–25 Badges", text: "₹25 / badge", savings: "Save ₹5/pc" },
-  { min: 26, max: 50, pricePerUnit: 20, label: "26–50 Badges", text: "₹20 / badge", savings: "Save ₹10/pc" },
-  { min: 51, max: 100, pricePerUnit: 18, label: "51–100 Badges", text: "₹18 / badge", savings: "Save 40% (Popular)" },
-  { min: 101, max: 250, pricePerUnit: 15, label: "101–250 Badges", text: "₹15 / badge", savings: "Save 50% (Bulk)" },
-  { min: 251, max: 500, pricePerUnit: 13, label: "251–500 Badges", text: "₹13 / badge", savings: "Best Rate (57% Off)" },
-  { min: 501, max: Infinity, pricePerUnit: null, label: "500+ Badges", text: "Best Price / Contact Us", savings: "Wholesale" }
+  { min: 1, max: 24, pricePerUnit: 25, label: "1–24 Badges", text: "₹25 / badge", savings: "Sample" },
+  { min: 25, max: 49, pricePerUnit: 20, label: "25–49 Badges", text: "₹20 / badge", savings: "Save ₹5/pc" },
+  { min: 50, max: 99, pricePerUnit: 18, label: "50–99 Badges", text: "₹18 / badge", savings: "Starter Pack" },
+  { min: 100, max: 199, pricePerUnit: 16, label: "100–199 Badges", text: "₹16 / badge", savings: "Most Popular ⭐" },
+  { min: 200, max: 499, pricePerUnit: 14, label: "200–499 Badges", text: "₹14 / badge", savings: "Popular Choice" },
+  { min: 500, max: 999, pricePerUnit: 12, label: "500–999 Badges", text: "₹12 / badge", savings: "Bulk Savings" },
+  { min: 1000, max: Infinity, pricePerUnit: 10, label: "1000+ Badges", text: "₹10 / badge", savings: "Wholesale Best Rate" }
 ];
 
 function createWhatsAppUrl(text) {
@@ -199,8 +199,8 @@ function renderProducts(filterCategory = "all") {
     card.className = "dot-product-card group";
 
     const specsHtml = p.specs.slice(0, 3).map(s => `
-      <li class="flex items-center text-[11px] text-slate-300">
-        <svg class="w-3 h-3 text-amber-400 mr-1.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+      <li class="flex items-center text-[11px] text-slate-600">
+        <svg class="w-3 h-3 text-amber-500 mr-1.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
         ${s}
       </li>
     `).join("");
@@ -210,29 +210,29 @@ function renderProducts(filterCategory = "all") {
     card.innerHTML = `
       <div>
         <!-- Image & Discount Badge -->
-        <div class="relative h-52 overflow-hidden bg-slate-950">
+        <div class="relative h-52 overflow-hidden bg-slate-100">
           <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#141820] via-transparent to-transparent opacity-80"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-60"></div>
           
           <div class="absolute top-3 left-3 flex gap-2">
-            ${p.badge ? `<span class="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider rounded-md bg-amber-500 text-slate-950 shadow-md">${p.badge}</span>` : ""}
+            ${p.badge ? `<span class="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider rounded-md bg-amber-500 text-white shadow-sm">${p.badge}</span>` : ""}
           </div>
           
-          <div class="absolute bottom-3 right-3 bg-slate-950/90 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10 text-right">
-            <span class="text-xs font-black text-amber-400 font-mono">${p.price}</span>
-            ${p.priceNote ? `<span class="block text-[9px] text-slate-400 uppercase font-bold">${p.priceNote}</span>` : ""}
+          <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded-lg border border-slate-200 text-right shadow-sm">
+            <span class="text-xs font-black text-amber-600 font-mono">${p.price}</span>
+            ${p.priceNote ? `<span class="block text-[9px] text-slate-500 uppercase font-bold">${p.priceNote}</span>` : ""}
           </div>
         </div>
 
         <!-- Content -->
         <div class="p-5">
-          <div class="flex items-center justify-between text-[11px] text-amber-400 font-bold mb-1">
+          <div class="flex items-center justify-between text-[11px] text-amber-600 font-bold mb-1">
             <span>${p.rating}</span>
-            <span class="text-slate-400 uppercase text-[10px] font-mono">Verified Studio</span>
+            <span class="text-slate-500 uppercase text-[10px] font-mono">Verified Studio</span>
           </div>
-          <h3 class="text-base sm:text-lg font-black font-heading text-white group-hover:text-amber-400 transition-colors mb-2">${p.name}</h3>
-          <p class="text-xs text-slate-300 leading-relaxed line-clamp-2 mb-3">${p.description}</p>
-          <ul class="space-y-1 mb-4 bg-slate-950/60 p-2.5 rounded-xl border border-white/5">
+          <h3 class="text-base sm:text-lg font-black font-heading text-slate-900 group-hover:text-amber-600 transition-colors mb-2">${p.name}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 mb-3">${p.description}</p>
+          <ul class="space-y-1 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
             ${specsHtml}
           </ul>
         </div>
@@ -240,10 +240,10 @@ function renderProducts(filterCategory = "all") {
 
       <!-- Action Buttons -->
       <div class="p-5 pt-0">
-        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/5">
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
           <button 
             onclick="openCustomQuoteModal('${p.name.replace(/'/g, "\\'")}')" 
-            class="w-full py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white transition-all text-center flex items-center justify-center gap-1 border border-white/10"
+            class="w-full py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all text-center flex items-center justify-center gap-1 border border-slate-200"
           >
             Customise
           </button>
@@ -251,7 +251,7 @@ function renderProducts(filterCategory = "all") {
             href="${waUrl}" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="w-full py-2.5 px-2 rounded-xl text-xs font-black uppercase bg-emerald-600 hover:bg-emerald-500 text-white transition-all text-center flex items-center justify-center gap-1 shadow-md shadow-emerald-950/40"
+            class="w-full py-2.5 px-2 rounded-xl text-xs font-black uppercase bg-emerald-600 hover:bg-emerald-500 text-white transition-all text-center flex items-center justify-center gap-1 shadow-sm"
           >
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.586 1.761.88 2.79.88 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.586-5.766-5.767-5.766zm9.969 5.766c0 5.485-4.464 9.949-9.969 9.949-1.748 0-3.385-.453-4.819-1.246l-6.212 1.626 1.66-6.064c-.902-1.493-1.429-3.242-1.429-5.115 0-5.485 4.464-9.949 9.949-9.949 5.505 0 9.969 4.464 9.969 9.949z"/></svg>
             Order
@@ -268,10 +268,12 @@ function initCategoryFilters() {
   const buttons = document.querySelectorAll(".prod-filter-btn");
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
-      buttons.forEach(b => b.classList.remove("active", "bg-amber-500", "text-slate-950", "font-bold"));
-      buttons.forEach(b => b.classList.add("bg-slate-800/80", "text-slate-300"));
-      btn.classList.add("active", "bg-amber-500", "text-slate-950", "font-bold");
-      btn.classList.remove("bg-slate-800/80", "text-slate-300");
+      buttons.forEach(b => {
+        b.classList.remove("active", "bg-amber-500", "text-white", "font-bold");
+        b.classList.add("bg-white", "text-slate-700", "border", "border-slate-200");
+      });
+      btn.classList.add("active", "bg-amber-500", "text-white", "font-bold");
+      btn.classList.remove("bg-white", "text-slate-700");
 
       const category = btn.getAttribute("data-category");
       renderProducts(category);
@@ -288,11 +290,11 @@ function initReviewFilters() {
       const filter = btn.getAttribute("data-filter");
 
       filterBtns.forEach(b => {
-        b.classList.remove("active", "bg-amber-500", "text-slate-950", "font-black");
-        b.classList.add("bg-slate-800/80", "text-slate-300");
+        b.classList.remove("active", "bg-amber-500", "text-white", "font-black");
+        b.classList.add("bg-white", "text-slate-700", "border", "border-slate-200");
       });
-      btn.classList.add("active", "bg-amber-500", "text-slate-950", "font-black");
-      btn.classList.remove("bg-slate-800/80", "text-slate-300");
+      btn.classList.add("active", "bg-amber-500", "text-white", "font-black");
+      btn.classList.remove("bg-white", "text-slate-700");
 
       cards.forEach(card => {
         const cat = card.getAttribute("data-category");
@@ -338,19 +340,19 @@ const CONFIGURATOR_PRODUCTS = {
     defaultQty: 100,
     unitName: "Badges",
     slabs: [
-      { qty: 10, rate: 30, tag: "Sample Slab" },
-      { qty: 25, rate: 25, tag: "Save ₹5/pc" },
-      { qty: 50, rate: 20, tag: "Save ₹10/pc" },
-      { qty: 100, rate: 18, tag: "Most Popular ⭐", popular: true },
-      { qty: 250, rate: 15, tag: "Save 50%" },
-      { qty: 500, rate: 13, tag: "Best Value" }
+      { qty: 25, rate: 20, tag: "Sample Slab" },
+      { qty: 50, rate: 18, tag: "Starter Pack" },
+      { qty: 100, rate: 16, tag: "Most Popular ⭐", popular: true },
+      { qty: 200, rate: 14, tag: "Popular Choice" },
+      { qty: 500, rate: 12, tag: "Bulk Savings" },
+      { qty: 1000, rate: 10, tag: "Wholesale Best Rate" }
     ],
     views: [
       { id: "front", label: "Front Face" },
       { id: "back", label: "Back Pin" }
     ],
     defaultBaseColor: "#0f172a",
-    basePrice: 30,
+    basePrice: 20,
     getWaMsg: (qty, opt, finish, rate, total, textSnippet) =>
       `Hi Ansh Advertisement, maine aapki website par 58mm Badge ka live design preview banaya hai:\n- Product: Button Badges\n- Specification: ${opt}\n- Finish: ${finish}\n- Quantity: ${qty} Badges\n- Rate: ₹${rate}/badge\n- Total Estimated: ₹${total.toLocaleString("en-IN")}${textSnippet}\nMain apni photo/design WhatsApp par attach kar raha hoon. Kripya print proof share karein.`
   },
@@ -607,9 +609,9 @@ function initDotBadgeConfigurator() {
 
     slabsContainer.innerHTML = prodData.slabs.map(slab => `
       <button type="button" class="cfg-slab-btn dot-pricing-slab ${slab.qty === currentQty ? "active" : ""} text-left" data-qty="${slab.qty}">
-        <span class="block text-xs font-black ${slab.qty === currentQty ? "text-amber-300" : "text-white"}">${slab.qty} ${prodData.unitName}</span>
-        <span class="text-xs text-amber-400 font-mono font-black">₹${slab.rate} / pc</span>
-        <span class="block text-[10px] ${slab.popular ? "text-amber-400 font-bold" : "text-slate-400"}">${slab.tag}</span>
+        <span class="block text-xs font-black ${slab.qty === currentQty ? "text-amber-700" : "text-slate-900"}">${slab.qty} ${prodData.unitName}</span>
+        <span class="text-xs text-amber-600 font-mono font-black">₹${slab.rate} / pc</span>
+        <span class="block text-[10px] ${slab.popular ? "text-amber-600 font-bold" : "text-slate-500"}">${slab.tag}</span>
       </button>
     `).join("");
 
@@ -939,7 +941,7 @@ function initDotBadgeConfigurator() {
       ctx.textAlign = "center";
       ctx.fillText("58 MM STEEL BACK • ANSH ADVERTISEMENT", cx, cy + 130);
       ctx.font = "bold 12px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("SECTOR-22-B CHANDIGARH", cx, cy + 152);
+      ctx.fillText("DHANAS SECTOR 14 WEST CHANDIGARH", cx, cy + 152);
     }
   }
 
@@ -1031,7 +1033,7 @@ function initDotBadgeConfigurator() {
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "11px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("SECTOR-22-B, CHANDIGARH", cx, cy + 28);
+      ctx.fillText("DHANAS SECTOR 14 WEST CHANDIGARH", cx, cy + 28);
     }
   }
 
@@ -1444,7 +1446,7 @@ function initDotBadgeConfigurator() {
 
     ctx.fillStyle = "#94a3b8";
     ctx.font = "8px monospace";
-    ctx.fillText("SECTOR-22-B CHANDIGARH • 7087076884", cx, cardY + cardH - 12);
+    ctx.fillText("DHANAS SECTOR 14 WEST CHANDIGARH • 7087076884", cx, cardY + cardH - 12);
 
     // Security Hologram Sticker in bottom right
     const holoX = cx + cHalfW - 46;
