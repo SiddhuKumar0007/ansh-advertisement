@@ -268,6 +268,15 @@ section::after {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#cfg-canvas {
+  touch-action: none;
+}
+
+button, a, input, select, textarea {
+  touch-action: manipulation;
 }
 
 /* Badge Mockup Dropzone & Designer Controls */
