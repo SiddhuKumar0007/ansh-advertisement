@@ -39,11 +39,16 @@ Ansh Advertisement is an e-commerce website for custom promotional merchandise a
    - 86x54mm high-density thermal PVC cards with custom multicolour satin neck lanyards
    - Built for schools, colleges, security staff, and corporate events
 
+6. **Customized Canvas Tote Bags**
+   - 100% natural heavy-duty cotton canvas with cross-stitched handles
+   - Full-color fade-proof custom print, eco-friendly, washable & reusable
+   - Ideal for college fests, corporate giveaways, brand merchandising, and sustainable shopping
+
 ---
 
 ## ✨ Features
 
-- **Live 3D Customizer:** Upload any photo (JPG, PNG, WEBP, SVG) to preview live on badges, magnets, keychains, mugs, and ID cards with real-time Zoom, Pan, Rotation, and Fit controls.
+- **Live 3D Customizer:** Upload any photo (JPG, PNG, WEBP, SVG) to preview live on badges, magnets, keychains, mugs, ID cards, and canvas tote bags with real-time Zoom, Pan, Rotation, and Fit controls.
 - **Instant WhatsApp Checkout:** Formats exact product specifications, quantities, and user custom texts into pre-filled WhatsApp messages.
 - **Theme:** Clean, bright, premium minimal light theme with crisp charcoal typography, subtle slate borders, and refined amber accents.
 - **1,420+ Customer Reviews & Ratings:** Google 4.9-star rating summary and real customer feedback testimonials.

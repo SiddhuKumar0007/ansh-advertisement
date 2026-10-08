@@ -94,6 +94,20 @@ const PRODUCTS = [
     specs: ["Thermal PVC long-lasting plastic", "Student & staff design templates", "Barcodes & QR codes support", "Includes branded satin neck lanyards"],
     description: "Official school, college, and institute ID cards with tamper-proof lamination and crystal-clear student details, complete with custom printed satin neck lanyards and card holders.",
     whatsappMsg: "Hi Ansh Advertisement, I am looking for school/office ID cards with printed lanyards. Please share details and bulk pricing."
+  },
+  {
+    id: "prod-6",
+    name: "Customized Canvas Tote Bags",
+    category: "tote_bags",
+    subCategory: "tote_bags",
+    badge: "Eco-Friendly",
+    rating: "4.9 ★★★★★ (380+ orders)",
+    price: "₹80 - ₹199 / bag",
+    priceNote: "100% Cotton Canvas",
+    image: "assets/images/tote-bags-showcase.jpg",
+    specs: ["100% natural organic cotton canvas", "Heavy-duty fabric with reinforced handle stitching", "Full-color fade-resistant DTF / screen print", "Washable, reusable & 100% eco-friendly"],
+    description: "Premium customized canvas tote bags with high-definition custom graphics, slogans, wedding favors, or corporate branding. Spacious, aesthetic, and durable.",
+    whatsappMsg: "Hi Ansh Advertisement, I want to order customized canvas tote bags with custom print. Please share pricing and options."
   }
 ];
 
@@ -471,6 +485,35 @@ const CONFIGURATOR_PRODUCTS = {
     basePrice: 60,
     getWaMsg: (qty, opt, finish, rate, total, textSnippet) =>
       `Hi Ansh Advertisement, maine aapki website par School/Office ID Card ka live design preview banaya hai:\n- Product: PVC ID Cards with Printed Lanyards\n- Specification: ${opt}\n- Quantity: ${qty} ID Cards\n- Rate: ₹${rate}/card\n- Total Estimated: ₹${total.toLocaleString("en-IN")}${textSnippet}\nMain sample student photo & logo WhatsApp par attach kar raha hoon. Kripya quote aur proof share karein.`
+  },
+  tote_bag: {
+    id: "tote_bag",
+    name: "Customized Canvas Tote Bag",
+    title: "Live Canvas Tote Bag Mockup Preview",
+    specLabel: "Step 2: Bag Fabric & Handle Style",
+    options: [
+      { value: "Standard Canvas Tote (15x16 Inch, Long Handle)", text: "👜 15 x 16 Inch Heavy-Duty Cotton Canvas Tote Bag (Bestseller)" },
+      { value: "Zipper Canvas Tote Bag (with Inner Pocket)", text: "👜 Premium Zipper Canvas Tote with Inner Pocket" },
+      { value: "Eco-Friendly Organic Cotton Grocery Tote", text: "🌱 Eco-Friendly Organic Cotton Tote (100% Biodegradable)" }
+    ],
+    defaultQty: 25,
+    unitName: "Tote Bags",
+    slabs: [
+      { qty: 5, rate: 199, tag: "Sample Pack" },
+      { qty: 25, rate: 160, tag: "Starter Pack" },
+      { qty: 50, rate: 135, tag: "Most Popular ⭐", popular: true },
+      { qty: 100, rate: 110, tag: "Save ₹89/pc" },
+      { qty: 250, rate: 95, tag: "Wholesale" },
+      { qty: 500, rate: 80, tag: "Direct Factory" }
+    ],
+    views: [
+      { id: "front", label: "Front Print" },
+      { id: "back", label: "Back Plain" }
+    ],
+    defaultBaseColor: "#f7f3ec",
+    basePrice: 199,
+    getWaMsg: (qty, opt, finish, rate, total, textSnippet) =>
+      `Hi Ansh Advertisement, maine aapki website par Customized Tote Bag ka live design preview banaya hai:\n- Product: Customized Canvas Tote Bag\n- Style: ${opt}\n- Print Finish: ${finish}\n- Quantity: ${qty} Tote Bags\n- Rate: ₹${rate}/bag\n- Total Estimated: ₹${total.toLocaleString("en-IN")}${textSnippet}\nMain apni photo/artwork WhatsApp par attach kar raha hoon. Kripya print proof share karein.`
   }
 };
 
@@ -562,15 +605,16 @@ function initDotBadgeConfigurator() {
     document.querySelectorAll(".cfg-product-btn").forEach(btn => {
       const p = btn.getAttribute("data-product");
       if (p === productId) {
-        btn.className = "cfg-product-btn p-2.5 rounded-2xl bg-amber-500/15 border-2 border-amber-500 text-center transition-all cursor-pointer";
+        btn.className = "cfg-product-btn p-2.5 rounded-2xl bg-amber-50 border-2 border-amber-500 text-center transition-all cursor-pointer shadow-xs";
         const titleSpan = btn.querySelector("span:nth-child(2)");
-        if (titleSpan) titleSpan.className = "text-xs font-black text-amber-400 block";
+        if (titleSpan) titleSpan.className = "text-xs font-black text-amber-800 block";
       } else {
-        btn.className = "cfg-product-btn p-2.5 rounded-2xl bg-slate-900 border-2 border-white/10 hover:border-amber-400/50 text-center transition-all cursor-pointer";
+        btn.className = "cfg-product-btn p-2.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-amber-400 text-center transition-all cursor-pointer shadow-xs";
         const titleSpan = btn.querySelector("span:nth-child(2)");
-        if (titleSpan) titleSpan.className = "text-xs font-black text-white block";
+        if (titleSpan) titleSpan.className = "text-xs font-black text-slate-800 block";
       }
     });
+    window.switchConfiguratorProduct = switchProduct;
 
     // Update Step 2 Spec Label & Options Dropdown
     if (specLabel) specLabel.textContent = prodData.specLabel;
@@ -727,6 +771,8 @@ function initDotBadgeConfigurator() {
       drawMugPreview(ctx, cx, cy, w, h, selectedFinish, mainText, subText);
     } else if (cfgSelectedProduct === "id_card") {
       drawIDCardPreview(ctx, cx, cy, w, h, selectedFinish, mainText, subText);
+    } else if (cfgSelectedProduct === "tote_bag") {
+      drawToteBagPreview(ctx, cx, cy, w, h, selectedFinish, mainText, subText);
     }
   }
 
@@ -1473,6 +1519,177 @@ function initDotBadgeConfigurator() {
 
     ctx.restore();
   }
+  // ========================================================================
+  // Draw Canvas Tote Bag 2D Real-Time Mockup
+  // ========================================================================
+  function drawToteBagPreview(ctx, cx, cy, w, h, finish, mainText, subText) {
+    const bagW = 320;
+    const bagH = 340;
+    const bagTopY = 210;
+    const bagBottomY = bagTopY + bagH;
+    const bagLeft = cx - bagW / 2;
+    const bagRight = cx + bagW / 2;
+
+    const strapW = 24;
+    const leftStrapX = cx - 75;
+    const rightStrapX = cx + 75;
+
+    // Handles / Straps with shadow
+    ctx.save();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 8;
+
+    function drawStrap(strapX) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(strapX - strapW / 2, bagTopY + 25);
+      ctx.bezierCurveTo(strapX - strapW / 2 - 10, 80, strapX - strapW / 2, 55, strapX, 55);
+      ctx.bezierCurveTo(strapX + strapW / 2, 55, strapX + strapW / 2 + 10, 80, strapX + strapW / 2, bagTopY + 25);
+      ctx.lineWidth = strapW;
+      ctx.strokeStyle = "#ede4d6";
+      ctx.stroke();
+
+      // Stitching on straps
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(120, 100, 80, 0.4)";
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    drawStrap(leftStrapX);
+    drawStrap(rightStrapX);
+
+    // Bag Body Shadow & Base
+    ctx.beginPath();
+    const r = 14;
+    ctx.moveTo(bagLeft + r, bagTopY);
+    ctx.lineTo(bagRight - r, bagTopY);
+    ctx.quadraticCurveTo(bagRight, bagTopY, bagRight, bagTopY + r);
+    ctx.lineTo(bagRight + 6, bagBottomY - r);
+    ctx.quadraticCurveTo(bagRight + 6, bagBottomY, bagRight - r, bagBottomY);
+    ctx.lineTo(bagLeft + r, bagBottomY);
+    ctx.quadraticCurveTo(bagLeft - 6, bagBottomY, bagLeft - 6, bagBottomY - r);
+    ctx.lineTo(bagLeft, bagTopY + r);
+    ctx.quadraticCurveTo(bagLeft, bagTopY, bagLeft + r, bagTopY);
+    ctx.closePath();
+
+    // Natural Cotton Canvas Fabric Gradient
+    const canvasGrad = ctx.createLinearGradient(bagLeft, bagTopY, bagRight, bagBottomY);
+    canvasGrad.addColorStop(0, "#faf7f2");
+    canvasGrad.addColorStop(0.5, "#f4ede3");
+    canvasGrad.addColorStop(1, "#eae0d2");
+    ctx.fillStyle = canvasGrad;
+    ctx.fill();
+
+    // Subtle border
+    ctx.strokeStyle = "rgba(160, 140, 120, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.clip(); // Clip to bag shape
+
+    // Fabric Weave Texture
+    ctx.strokeStyle = "rgba(160, 140, 120, 0.06)";
+    ctx.lineWidth = 1;
+    for (let x = bagLeft - 20; x < bagRight + 20; x += 6) {
+      ctx.beginPath();
+      ctx.moveTo(x, bagTopY);
+      ctx.lineTo(x, bagBottomY);
+      ctx.stroke();
+    }
+    for (let y = bagTopY; y < bagBottomY; y += 6) {
+      ctx.beginPath();
+      ctx.moveTo(bagLeft - 10, y);
+      ctx.lineTo(bagRight + 10, y);
+      ctx.stroke();
+    }
+
+    // Top Folded Hem / Seam
+    ctx.fillStyle = "rgba(180, 160, 140, 0.15)";
+    ctx.fillRect(bagLeft - 10, bagTopY, bagW + 20, 24);
+    ctx.strokeStyle = "rgba(120, 100, 80, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(bagLeft, bagTopY + 22);
+    ctx.lineTo(bagRight, bagTopY + 22);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Cross-stitch reinforcement boxes where handles meet bag
+    function drawHandleBox(boxX) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(110, 90, 70, 0.4)";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      ctx.strokeRect(boxX - strapW / 2, bagTopY + 2, strapW, 26);
+      ctx.beginPath();
+      ctx.moveTo(boxX - strapW / 2, bagTopY + 2);
+      ctx.lineTo(boxX + strapW / 2, bagTopY + 28);
+      ctx.moveTo(boxX + strapW / 2, bagTopY + 2);
+      ctx.lineTo(boxX - strapW / 2, bagTopY + 28);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawHandleBox(leftStrapX);
+    drawHandleBox(rightStrapX);
+
+    // Front View vs Back View
+    if (cfgCurrentView === "front") {
+      const printCX = cx;
+      const printCY = bagTopY + 175;
+      const printW = 230;
+      const printH = 230;
+
+      if (cfgCustomImage) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(printCX - printW / 2, printCY - printH / 2, printW, printH);
+        ctx.clip();
+        drawImageWithTransform(ctx, cfgCustomImage, printCX, printCY, printW, printH);
+        ctx.restore();
+      } else {
+        drawPlaceholderPrompt(ctx, printCX, printCY, "Canvas Tote Bag");
+      }
+
+      drawBadgeText(ctx, printCX, printCY, mainText, subText, "#1e293b");
+
+      // Fabric Sheen / Finish
+      if (finish.toLowerCase().includes("gloss")) {
+        const sheen = ctx.createLinearGradient(bagLeft, bagTopY, bagRight, bagBottomY);
+        sheen.addColorStop(0, "rgba(255, 255, 255, 0.12)");
+        sheen.addColorStop(0.5, "rgba(255, 255, 255, 0)");
+        sheen.addColorStop(1, "rgba(255, 255, 255, 0.08)");
+        ctx.fillStyle = sheen;
+        ctx.fillRect(bagLeft - 10, bagTopY, bagW + 20, bagH);
+      }
+    } else {
+      // Reverse plain back view with woven eco tag
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "rgba(0,0,0,0.15)";
+      ctx.shadowBlur = 4;
+      ctx.fillRect(bagRight - 70, bagBottomY - 45, 55, 26);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bagRight - 70, bagBottomY - 45, 55, 26);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 8px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ANSH", bagRight - 42, bagBottomY - 32);
+      ctx.font = "6px sans-serif";
+      ctx.fillStyle = "#10b981";
+      ctx.fillText("100% ORGANIC", bagRight - 42, bagBottomY - 23);
+      ctx.restore();
+    }
+
+    ctx.restore(); // restore clip
+    ctx.restore(); // restore shadow
+  }
+
 
   // Draw uploaded/preset image with user zoom, pan, and rotate
   function drawImageWithTransform(ctx, img, cx, cy, containerW, containerH) {
